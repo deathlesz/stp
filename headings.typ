@@ -37,6 +37,14 @@
     upper(it)
   }
 
+  show heading.where(level: 3): it => {
+    text(weight: "regular")[#it]
+  }
+
+  set heading(numbering: (..n) => {
+    text(weight: "bold")[#numbering("1.1.1", ..n)]
+  }, hanging-indent: -indent)
+
   let structural_heading = structural_heading_titles
     .values()
     .fold(selector, (acc, i) => acc.or(heading.where(body: i, level: 1)))
@@ -48,7 +56,9 @@
     structural_heading_style(it)
   }
 
-  show heading: set block(below: 2em, above: 2em)
+  show heading.where(level: 1): set block(below: 2em, above: 2em)
+  show heading.where(level: 2): set block(below: 2em, above: 2em)
+  show heading.where(level: 3): set block(below: 0.5em, above: 2em)
 
   body
 }
